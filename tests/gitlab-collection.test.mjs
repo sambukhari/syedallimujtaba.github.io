@@ -42,15 +42,15 @@ test('each new project has a source summary, responsive detail page and two vali
  assert.equal(cases.find(x=>x.slug==='apaea-research-platform').parsed.total,36);
  assert.equal(cases.find(x=>x.slug==='priority-fix').parsed.total,8);
 });
-test('main portfolio previews six and directory indexes 38 substantive projects',()=>{
+test('home selects four and directory indexes 39 substantive projects',()=>{
  const home=read('index.html'),directory=read('projects/index.html');
- assert.equal((home.match(/class="gc-entry"/g)||[]).length,6);
- assert.equal((directory.match(/class="gc-entry"/g)||[]).length,38);
- assert.equal((home.match(/class="case-feature"/g)||[]).length,1);
- assert.ok(home.includes('case-feature-apaea-research-platform'));
- assert.ok(home.includes('case-feature-priority-fix'));
- assert.ok(home.includes('case-feature-ezead-marketplace'));
- assert.match(home,/Explore all 38 projects/);
+ assert.equal((home.match(/class="selected-project"/g)||[]).length,4);
+ assert.equal((directory.match(/class="gc-entry"/g)||[]).length,39);
+ assert.equal((home.match(/class="selected-project"/g)||[]).length,4);
+ assert.ok(read('projects/index.html').includes('href="apaea-research-platform/"'));
+ assert.ok(read('projects/index.html').includes('href="priority-fix/"'));
+ assert.ok(read('projects/index.html').includes('href="ezead-marketplace/"'));
+ assert.match(home,/Browse all projects/);
  assert.match(directory,/project directory/i);
  const categories=archive.map(x=>x.category);
  assert.ok(categories.includes('Mobile apps'));
@@ -73,8 +73,8 @@ test('collection controls are functional and all imagery has safe fallbacks',()=
  assert.match(css,/max-width:640px/);
  assert.match(css,/prefers-reduced-motion:reduce/);
  const home=read('index.html');
- assert.match(home,/assets\/js\/gitlab-collection\.js/);
- assert.match(home,/assets\/css\/gitlab-collection\.css/);
+ assert.match(read('projects/index.html'),/assets\/js\/gitlab-collection\.js/);
+ assert.match(read('projects/index.html'),/assets\/css\/editorial\.css/);
  const related=read('projects/priority-fix-admin-panel/index.html');
  assert.match(related,/priority-fix\/"/);
 });

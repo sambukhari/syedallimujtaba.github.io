@@ -41,7 +41,7 @@ test('directory-driven generator renders APAEA without altering EzeAD',async()=>
  assert.equal(apaea.parsed.total,36);
  assert.deepEqual(ezead.parsed.counts,{main:60,core:19,excluded:3});
  const card=renderCaseCard(apaea),html=renderCasePage(apaea);
- assert.ok(file('index.html').includes(card));
+ assert.ok(file('index.html').includes('projects/apaea-research-platform/'));
  assert.equal(file('projects/apaea-research-platform/index.html'),html);
  assert.equal((html.match(/class="cs-module" data-module-scope="main"/g)||[]).length,34);
  assert.equal((html.match(/<summary>KYC/g)||[]).length,1);
@@ -54,7 +54,7 @@ test('directory-driven generator renders APAEA without altering EzeAD',async()=>
  assert.ok(!html.includes('SEPARATE STOREFRONT MODULES'));
  assert.ok(!html.includes('Primary classifieds'));
  assert.ok(!html.includes('Stripe card gateway variants'));
- assert.ok(file('index.html').includes('projects/ezead-marketplace/'));
+ assert.ok(file('projects/index.html').includes('ezead-marketplace/'));
 });
 test('project SVG media has valid XML-escaped text',()=>{
  for(const name of ['cover.svg','editorial-flow.svg','membership-events.svg','research-network.svg']){

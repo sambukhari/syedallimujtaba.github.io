@@ -31,9 +31,9 @@ test('shared generator builds Priority Fix, EzeAD and APAEA without modifying th
  assert.deepEqual(ezead.parsed.counts,{main:60,core:19,excluded:3});
  assert.deepEqual(apaea.parsed.counts,{main:34,core:0,excluded:2});
  assert.equal(tenant.parsed.total,8);
- assert.ok(file('index.html').includes(renderCaseCard(tenant)));
+ assert.ok(file('index.html').includes('projects/priority-fix/'));
  assert.equal(file('projects/priority-fix/index.html'),renderCasePage(tenant));
- assert.ok(file('index.html').includes('projects/ezead-marketplace/'));
+ assert.ok(file('projects/index.html').includes('ezead-marketplace/'));
  assert.ok(file('index.html').includes('projects/apaea-research-platform/'));
 });
 test('proposed modules are not misrepresented as shipped engineering',()=>{

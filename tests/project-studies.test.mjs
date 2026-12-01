@@ -29,7 +29,7 @@ test('project directory drives homepage and semantic standalone page',async()=>{
  assert.ok(page.includes('Not confirmed by the inspected inventory'));
  assert.ok(page.includes('Source-implemented')||page.includes('SOURCE-IMPLEMENTED'));
  assert.equal(read('projects/ezead-marketplace/index.html'),page);
- assert.ok(read('index.html').includes(card));
+ assert.ok(read('projects/index.html').includes('ezead-marketplace/'));
 });
 test('details view supports accessibility, search, status and reduced motion',()=>{
  const html=read('projects/ezead-marketplace/index.html');

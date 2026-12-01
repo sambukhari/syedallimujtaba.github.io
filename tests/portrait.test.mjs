@@ -2,18 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 const root=new URL('../',import.meta.url),file=p=>readFileSync(new URL(p,root),'utf8');
-test('portrait is a local, eager, shareable image without altering the workflow',()=>{
+test('portrait is a lightweight local image in the about section',()=>{
  const image=statSync(new URL('assets/images/ali-mujtaba-executive.webp',root));
  assert.ok(image.size>20000&&image.size<180000,'portrait should be visually useful but lightweight');
  for(const p of ['src/page.html','index.html']){
    const s=file(p);
    assert.match(s,/src="assets\/images\/ali-mujtaba-executive\.webp"/);
-   assert.match(s,/loading="eager" decoding="async"/);
-   assert.match(s,/fetchpriority="high"/);
-   assert.ok(s.indexOf('hero-portrait-card')<s.indexOf('id="story-track"'),'portrait must be in header before the workflow');
-   assert.match(s,/id="system-studio" data-mode="ai" data-step="0"/);
+   assert.match(s,/loading="lazy"/);
+   assert.match(s,/property="og:image"/);
+   assert.ok(s.indexOf('class="about-photo"')>s.indexOf('id="about"'));
+   assert.match(s,/id="workflow"/);
    assert.match(s,/id="journey"/);
-   assert.match(s,/id="contact-form"/);
+   assert.match(s,/id="contact"/);
    assert.doesNotMatch(s,/data:image\/webp;base64/i);
  }
 });

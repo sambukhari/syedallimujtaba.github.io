@@ -29,7 +29,7 @@ export function applySiteShell(html,{root='../../',page='detail',archived=false}
  const head=/<header\b[^>]*>[\s\S]*?<\/header>/i,foot=/<footer\b[^>]*>[\s\S]*?<\/footer>/i;
  if(!head.test(output)||!foot.test(output))throw Error('Page is missing a header or footer for shared shell');
  output=output.replace(head,()=>header).replace(foot,()=>footer);
- const assets=`<link rel="stylesheet" href="${root}assets/css/site-shell.css"><link rel="stylesheet" href="${root}assets/css/motion.css"><script defer src="${root}assets/js/site-shell.js"></script><script defer src="${root}assets/js/motion.js"></script>`;
+ const assets=`<link rel="stylesheet" href="${root}assets/css/site-shell.css"><link rel="stylesheet" href="${root}assets/css/motion.css"><script defer src="${root}assets/js/site-shell.js"></script><link rel="stylesheet" href="${root}assets/css/editorial.css">`;
  if(!output.includes('</head>'))throw Error('Missing document head');
  output=output.replace('</head>',(archived?'<meta name="robots" content="noindex,follow">':'')+assets+'</head>');
  return output;

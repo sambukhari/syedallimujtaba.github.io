@@ -20,10 +20,10 @@ test('one canonical site shell renders the homepage, directory and all detail pa
   assert.ok(html.includes('aria-label="Main navigation"'),name+' has navigation landmarks');
  }
 });
-test('38 substantive projects appear, three archived placeholders do not',()=>{
+test('39 substantive projects appear, three archived placeholders do not',()=>{
  const home=read('index.html'),dir=read('projects/index.html');
- assert.equal((home.match(/class="gc-entry"/g)||[]).length,6);
- assert.equal((dir.match(/class="gc-entry"/g)||[]).length,38);
+ assert.equal((home.match(/class="selected-project"/g)||[]).length,4);
+ assert.equal((dir.match(/class="gc-entry"/g)||[]).length,39);
  for(const slug of archived){
   assert.ok(!dir.includes('href="'+slug+'/'),slug+' does not appear as current work');
   const html=read('projects/'+slug+'/index.html');
@@ -35,21 +35,17 @@ test('38 substantive projects appear, three archived placeholders do not',()=>{
  }
  assert.ok(!home.includes('professional-work'));
 });
-test('motion is scroll-driven, 5-stage, theme-linked and reduced-motion safe',()=>{
- const src=read('src/page.html'),home=read('index.html'),js=read('assets/js/scroll-scene.js'),css=read('assets/css/premium.css'),fx=read('assets/css/motion.css');
- assert.ok(src.includes('assets/js/scroll-scene.js'));
- assert.ok(home.includes('assets/js/scroll-scene.js'));
- assert.ok(home.includes('assets/js/motion.js')&&home.includes('assets/css/motion.css'));
- assert.equal((home.match(/class="story-mobile-beat"/g)||[]).length,5);
- assert.match(js,/new IntersectionObserver/);
- assert.match(js,/prefers-reduced-motion/);
- assert.match(css,/--ui-accent/);
- assert.match(fx,/prefers-reduced-motion:reduce/);
- assert.match(fx,/position:sticky/);
+test('home uses one motion owner with stable normal-flow layout',()=>{
+ const home=read('index.html'),css=read('assets/css/editorial.css');
+ assert.match(home,/assets\/js\/editorial.js/);
+ assert.doesNotMatch(home,/scroll-scene.js|motion.js|portrait.js|main.js|premium-reveal.js/);
+ assert.equal((home.match(/data-node="\d"/g)||[]).length,5);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.doesNotMatch(css,/position:fixed|scroll-snap/);
 });
 test('career is newest to oldest, including overlapping employment dates',()=>{
  const home=read('index.html'),js=read('assets/js/v4.js');
- const section=home.slice(home.indexOf('id="journey"'),home.indexOf('id="about"'));
+ const section=home.slice(home.indexOf('id="journey"'),home.indexOf('id="contact"'));
  const names=['EzeAD Media Group','Pixart Pte. Ltd.','MyTechPal','Syntax Software House'];
  const positions=names.map(x=>section.indexOf(x));
  assert.ok(positions.every(x=>x>0));
