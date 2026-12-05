@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {loadCaseStudies,renderCasePage} from './project-studies.mjs';
 import {renderProjectIndex} from './gitlab-brief.mjs';
-import {renderSiteHeader,renderSiteFooter} from './site-shell.mjs';
+import {renderSiteHeader,renderSiteFooter,resumePath} from './site-shell.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFile(path.join(root,p),'utf8');
 export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -40,7 +40,8 @@ async function build(){const projects=validateProjects(JSON.parse(await read('as
  if(archive.length!==expected||new Set(archive.map(x=>x.slug)).size!==expected)throw Error('Collection must preserve unique projects');
  const directoryHTML=renderProjectIndex(archive,projects);
  let html=await read('src/page.html');
- html=html.replace('{{SELECTED_WORK}}',renderFeaturedWork(archive))
+ html=html.replaceAll('{{RESUME_PATH}}',resumePath)
+  .replace('{{SELECTED_WORK}}',renderFeaturedWork(archive))
   .replace('{{SITE_HEADER}}',renderSiteHeader({root:'',page:'home'}))
   .replace('{{SITE_FOOTER}}',renderSiteFooter({root:'',page:'home'}));
  if(/{{[A-Z_]+}}/.test(html))throw Error('Unresolved template');
