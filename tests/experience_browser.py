@@ -20,20 +20,24 @@ try:
             page.goto(base+"/")
             page.get_by_role("link",name="Read client case studies ↗").click()
             page.wait_for_url("**/experience/")
-            assert page.locator("article.experience-card").count()==10
+            assert page.locator("article.experience-card").count()==11
             assert page.locator("h1").count()==1
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),width
             page.locator(".experience-index a[href='#spa']").click()
             assert page.locator("#spa").is_visible()
             assert page.evaluate("location.hash")=="#spa"
+            page.locator(".experience-index a[href='#droplets']").click()
+            assert page.evaluate("location.hash")=="#droplets"
+            assert page.locator("#droplets").is_visible()
+            assert page.locator("#droplets a").get_attribute("href")=="https://droplets.charity/"
             assert page.get_by_text("The subsequent production rollout is not verified.",exact=False).count()==1
             page.goto(base+"/projects/")
             page.get_by_role("link",name="Client case studies ↗",exact=True).click()
             page.wait_for_url("**/experience/")
-            assert page.locator("article.experience-card").count()==10
+            assert page.locator("article.experience-card").count()==11
             if width in (390,1440):
                 page.screenshot(path=f"/tmp/portfolio-experience-{width}.png",full_page=False)
-            print(f"PASS {width}×{height} home → experience, ten cases, no horizontal overflow, directory link")
+            print(f"PASS {width}×{height} home → experience, eleven cases, no horizontal overflow, directory link")
             page.close()
         browser.close()
 finally:

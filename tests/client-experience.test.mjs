@@ -8,10 +8,10 @@ test('home and directory link to first-hand client experience without changing s
   assert.match(get('index.html'),/href="experience\/">Read client case studies/);
   assert.match(get('projects/index.html'),/href="\.\.\/experience\/">Client case studies/);
   assert.match(h,/first-hand accounts/i);
-  assert.equal((h.match(/<article class="experience-card"/g)||[]).length,10);
+  assert.equal((h.match(/<article class="experience-card"/g)||[]).length,11);
   assert.match(h,/source repositories are no longer publicly accessible/);
 });
-test('all ten experience jump links resolve and local assets exist',()=>{
+test('all eleven experience jump links resolve and local assets exist',()=>{
   for(const m of h.matchAll(/<a href="#([^"]+)"/g))assert.ok(h.includes('id="'+m[1]+'"'),m[1]);
   for(const m of h.matchAll(/(?:href|src)="(\.\.\/[^"#?]+)"/g)){
     assert.ok(existsSync(resolve('experience',m[1])),m[1]);
@@ -30,4 +30,12 @@ test('leadership case study describes confirmed marketplace features instead of 
   assert.ok(caseHTML);
   assert.match(caseHTML,/cross-platform classifieds app and multi-city marketplace features/);
   assert.doesNotMatch(caseHTML,/10,000\+ users|100\+ cities|reached .* users/i);
+});
+
+test('charity case links to public site with verified collaborative contribution and no impact claims',()=>{
+  const card=h.match(/<article class="experience-card" id="droplets">[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card);
+  for(const feature of ['Collaborative delivery','Stripe integration','Content Studio','Arabic and English','https://droplets.charity/'])assert.ok(card.includes(feature),feature);
+  assert.match(card,/no donation volumes, payment processing totals or humanitarian impact figures are claimed/);
+  assert.doesNotMatch(card,/github\.com|\/content-studio/);
 });
