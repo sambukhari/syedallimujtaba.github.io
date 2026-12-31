@@ -1,0 +1,26 @@
+import {readFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const get=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const h=get('experience/index.html');
+test('home and directory link to first-hand client experience without changing source-backed project counts',()=>{
+  assert.match(get('index.html'),/href="experience\/">Read client case studies/);
+  assert.match(get('projects/index.html'),/href="\.\.\/experience\/">Client case studies/);
+  assert.match(h,/first-hand accounts/i);
+  assert.equal((h.match(/<article class="experience-card"/g)||[]).length,10);
+  assert.match(h,/source repositories are no longer publicly accessible/);
+});
+test('all ten experience jump links resolve and local assets exist',()=>{
+  for(const m of h.matchAll(/<a href="#([^"]+)"/g))assert.ok(h.includes('id="'+m[1]+'"'),m[1]);
+  for(const m of h.matchAll(/(?:href|src)="(\.\.\/[^"#?]+)"/g)){
+    assert.ok(existsSync(resolve('experience',m[1])),m[1]);
+  }
+  assert.match(h,/First phase delivered. The subsequent production rollout is not verified/);
+  assert.match(h,/wider project did not launch/);
+  assert.doesNotMatch(h,/href="https:\/\/github\.com\/(?!sambukhari\/?")/);
+});
+test('client descriptions include confirmed complex workflows, not speculative project ownership',()=>{
+  for(const word of ['stock reservations','Spreadsheet'.toLowerCase(),'carry-forward','overlapping occupancy','MQTT','Referral-tree','Swagger','Employee of the Year'])assert.ok(h.toLowerCase().includes(word.toLowerCase()),word);
+  assert.match(h,/My official role was Technical Team Lead/);
+});
