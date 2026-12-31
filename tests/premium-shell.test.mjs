@@ -46,7 +46,7 @@ test('home uses one motion owner with stable normal-flow layout',()=>{
 test('career is newest to oldest, including overlapping employment dates',()=>{
  const home=read('index.html'),js=read('assets/js/v4.js');
  const section=home.slice(home.indexOf('id="journey"'),home.indexOf('id="contact"'));
- const names=['EzeAD Media Group','Pixart Pte. Ltd.','MyTechPal','Syntax Software House'];
+ const names=['Eze Technologies','Pixart Pte. Ltd.','MyTechPal','Syntax Software House'];
  const positions=names.map(x=>section.indexOf(x));
  assert.ok(positions.every(x=>x>0));
  assert.ok(positions.every((x,i)=>i===0||x>positions[i-1]));
