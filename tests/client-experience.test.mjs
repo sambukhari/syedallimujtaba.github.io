@@ -24,3 +24,10 @@ test('client descriptions include confirmed complex workflows, not speculative p
   for(const word of ['stock reservations','Spreadsheet'.toLowerCase(),'carry-forward','overlapping occupancy','MQTT','Referral-tree','Swagger','Employee of the Year'])assert.ok(h.toLowerCase().includes(word.toLowerCase()),word);
   assert.match(h,/My official role was Technical Team Lead/);
 });
+
+test('leadership case study describes confirmed marketplace features instead of unsupported adoption counts',()=>{
+  const caseHTML=h.match(/<article class="experience-card" id="leadership">[\s\S]*?<\/article>/)?.[0];
+  assert.ok(caseHTML);
+  assert.match(caseHTML,/cross-platform classifieds app and multi-city marketplace features/);
+  assert.doesNotMatch(caseHTML,/10,000\+ users|100\+ cities|reached .* users/i);
+});
